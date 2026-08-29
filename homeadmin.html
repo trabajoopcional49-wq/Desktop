@@ -1,0 +1,756 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Guía gratuita y educativa sobre mantenimiento, limpieza, remodelación y cuidado del hogar en Colombia. Proyecto informativo sin fines de lucro.">
+    <meta name="theme-color" content="#0f766e">
+    <title>Tu Home • Guía Gratuita de Cuidado del Hogar</title>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root{
+            --primary:#0f766e;
+            --primary-dark:#115e59;
+            --primary-soft:#ccfbf1;
+            --primary-verysoft:#f0fdfa;
+            --accent:#2dd4bf;
+            --hero-start:#134e4a;
+            --hero-end:#022c22;
+            --border:#e2e8f0;
+            --bg:#f8fafc;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: #1e293b;
+            line-height: 1.55;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { color: var(--primary-dark); text-decoration: underline; }
+        button { font-family: inherit; cursor: pointer; }
+        img { max-width: 100%; }
+
+        .wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 1.25rem; }
+
+        /* NAV */
+        .nav {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #0f172a;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff;
+        }
+        .logo span { color: var(--primary); }
+        .nav-links { display: none; gap: 1.75rem; font-size: 0.875rem; font-weight: 500; }
+        .nav-links a { color: #475569; }
+        .nav-links a:hover { color: var(--primary); text-decoration: none; }
+        .nav-actions { display: none; gap: 0.35rem; }
+        .btn-ghost {
+            background: none; border: none;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.875rem; color: #475569;
+            border-radius: 10px;
+        }
+        .btn-ghost:hover { color: var(--primary); }
+        .menu-btn {
+            display: flex; width: 42px; height: 42px;
+            align-items: center; justify-content: center;
+            background: none; border: none; color: #475569; font-size: 1.15rem;
+        }
+        .mobile-menu {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: #fff;
+            padding: 0.75rem 1.25rem 1rem;
+        }
+        .mobile-menu.open { display: block; }
+        .mobile-menu a, .mobile-menu button {
+            display: block; width: 100%; text-align: left;
+            padding: 0.7rem 0.75rem; color: #475569;
+            font-size: 0.9rem; font-weight: 500;
+            background: none; border: none; border-radius: 10px;
+        }
+        .mobile-menu a:hover, .mobile-menu button:hover { background: var(--primary-verysoft); text-decoration: none; }
+
+        @media (min-width: 768px) {
+            .nav-links, .nav-actions { display: flex; }
+            .menu-btn { display: none; }
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--hero-start) 0%, var(--primary) 50%, var(--hero-end) 100%);
+            color: #fff;
+            padding: 3rem 0 3.5rem;
+        }
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.72rem; font-weight: 500;
+            color: var(--primary-soft); letter-spacing: 0.04em;
+            margin-bottom: 1.1rem;
+        }
+        .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+        .hero h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.85rem, 5vw, 3.1rem);
+            font-weight: 700; line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 em { font-style: normal; color: var(--primary-soft); }
+        .hero p {
+            margin: 0 0 1.75rem;
+            font-size: 1.05rem;
+            color: rgba(204,251,241,0.92);
+            max-width: 32rem;
+        }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        .btn-white {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: #fff; color: var(--hero-end);
+            font-weight: 600; font-size: 0.875rem;
+            padding: 0 1.5rem; height: 46px;
+            border-radius: 12px; border: none;
+        }
+        .btn-white:hover { background: var(--primary-verysoft); text-decoration: none; color: var(--hero-end); }
+        .btn-outline {
+            display: inline-flex; align-items: center;
+            background: transparent; color: #fff;
+            font-weight: 500; font-size: 0.875rem;
+            padding: 0 1.5rem; height: 46px;
+            border-radius: 12px; border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); text-decoration: none; color: #fff; }
+
+        /* DISCLAIMER */
+        .disclaimer {
+            background: linear-gradient(135deg, #fef9c3, #fef3c7);
+            border: 1px solid #fde68a;
+            border-left: 5px solid #d97706;
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            margin-top: -1.1rem;
+            position: relative; z-index: 5;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .disclaimer h3 { margin: 0 0 0.35rem; font-size: 0.95rem; color: #78350f; }
+        .disclaimer p { margin: 0; font-size: 0.85rem; color: #92400e; line-height: 1.55; }
+
+        /* SECTIONS */
+        .section { padding: 3.25rem 0; }
+        .label {
+            display: inline-block;
+            background: var(--primary-verysoft); color: var(--primary-dark);
+            font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px; margin-bottom: 0.65rem;
+        }
+        .title {
+            margin: 0 0 0.65rem;
+            font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+            font-weight: 700; color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .title::after {
+            content: ''; display: block;
+            width: 48px; height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 3px; margin-top: 0.45rem;
+        }
+        .desc { color: #475569; max-width: 28rem; margin: 0 auto 2.25rem; }
+        .center { text-align: center; }
+        .center .title::after { margin-left: auto; margin-right: auto; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.1rem;
+        }
+        @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1024px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.35rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card:hover, .card:active {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 24px -6px rgba(0,0,0,0.08);
+            border-color: var(--primary-soft);
+        }
+        .card-icon {
+            width: 46px; height: 46px;
+            background: var(--primary-verysoft); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 1.15rem; margin-bottom: 0.9rem;
+        }
+        .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 600; color: #0f172a; }
+        .card p { margin: 0; font-size: 0.85rem; color: #475569; line-height: 1.5; }
+
+        .bg-soft { background: var(--primary-verysoft); border-top: 1px solid var(--primary-soft); border-bottom: 1px solid var(--primary-soft); }
+        .value {
+            background: #fff; border: 1px solid var(--primary-soft);
+            border-radius: 16px; padding: 1.35rem;
+        }
+        .value-icon {
+            width: 40px; height: 40px;
+            background: var(--primary-soft); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); margin-bottom: 0.85rem;
+        }
+
+        .about-grid {
+            display: grid; grid-template-columns: 1fr; gap: 2rem;
+        }
+        @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+        .check-box {
+            background: #f1f5f9; border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.5rem;
+        }
+        .check-item { display: flex; gap: 0.7rem; margin-bottom: 1.1rem; }
+        .check-item:last-child { margin-bottom: 0; }
+        .check-icon {
+            width: 30px; height: 30px; background: var(--primary-soft);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--primary); flex-shrink: 0; font-size: 0.75rem;
+        }
+
+        .contact-row {
+            display: flex; align-items: flex-start; gap: 0.7rem;
+            margin-bottom: 1rem; font-size: 0.875rem;
+        }
+        .contact-icon {
+            width: 36px; height: 36px; background: var(--primary-verysoft);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--primary); flex-shrink: 0;
+        }
+
+        footer {
+            background: #0f172a; color: #94a3b8;
+            padding: 2.25rem 0; font-size: 0.85rem;
+        }
+        footer a { color: #94a3b8; }
+        footer a:hover { color: #fff; text-decoration: none; }
+        .footer-grid {
+            display: flex; flex-direction: column; gap: 1.75rem;
+        }
+        @media (min-width: 768px) {
+            .footer-grid { flex-direction: row; justify-content: space-between; }
+        }
+        .footer-bottom {
+            margin-top: 2rem; padding-top: 1.25rem;
+            border-top: 1px solid #1e293b;
+            display: flex; flex-direction: column; gap: 0.4rem;
+            font-size: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            .footer-bottom { flex-direction: row; justify-content: space-between; }
+        }
+
+        /* MODAL */
+        .modal-bg {
+            display: none;
+            position: fixed; inset: 0; z-index: 60;
+            background: rgba(0,0,0,0.55);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            align-items: center; justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .modal-bg.open { display: flex; }
+        .modal-box {
+            background: #fff; width: 100%; max-width: 36rem;
+            max-height: 90vh; overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            display: flex; flex-direction: column;
+            margin: auto;
+        }
+        .modal-head {
+            padding: 1.15rem 1.35rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 0.7rem;
+        }
+        .modal-body {
+            padding: 1.35rem; overflow-y: auto;
+            font-size: 0.875rem; color: #475569; line-height: 1.6;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-foot {
+            padding: 0.7rem 1.35rem;
+            background: #f8fafc; border-top: 1px solid var(--border);
+            text-align: right;
+        }
+        .modal-x {
+            background: none; border: none;
+            font-size: 1.6rem; color: #cbd5e1; line-height: 1; padding: 0;
+            min-width: 36px; min-height: 36px;
+        }
+        .modal-x:hover { color: #64748b; }
+        .btn-modal {
+            background: var(--primary); color: #fff; border: none;
+            font-weight: 600; font-size: 0.875rem;
+            padding: 0.55rem 1.35rem; border-radius: 12px;
+            min-height: 42px;
+        }
+        .btn-modal:hover { background: var(--primary-dark); }
+        .tip {
+            display: flex; gap: 0.7rem;
+            background: #f8fafc; border: 1px solid #f1f5f9;
+            padding: 0.85rem; border-radius: 12px; margin-bottom: 0.55rem;
+        }
+        .tip-n {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--primary-soft); color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="wrap nav-inner">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-home"></i></div>
+            Tu<span>Home</span>
+        </div>
+        <div class="nav-links">
+            <a href="#temas">Guías</a>
+            <a href="#porque-gratis">Por qué es gratis</a>
+            <a href="#sobre-el-proyecto">Sobre el proyecto</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="nav-actions">
+            <button type="button" class="btn-ghost" onclick="mostrarLegal('politicas')">Políticas</button>
+            <button type="button" class="btn-ghost" onclick="mostrarLegal('terminos')">Términos</button>
+        </div>
+        <button type="button" class="menu-btn" onclick="alternarMenu()" aria-label="Menú"><i class="fas fa-bars"></i></button>
+    </div>
+    <div id="mobile-menu" class="mobile-menu">
+        <a href="#temas" onclick="alternarMenu()">Guías</a>
+        <a href="#porque-gratis" onclick="alternarMenu()">Por qué es gratis</a>
+        <a href="#sobre-el-proyecto" onclick="alternarMenu()">Sobre el proyecto</a>
+        <a href="#contacto" onclick="alternarMenu()">Contacto</a>
+        <button type="button" onclick="mostrarLegal('politicas'); alternarMenu();">Políticas</button>
+        <button type="button" onclick="mostrarLegal('terminos'); alternarMenu();">Términos</button>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="wrap">
+        <div class="badge"><span class="badge-dot"></span> PROYECTO EDUCATIVO • SIN FINES DE LUCRO</div>
+        <h1>Cuida tu hogar.<br><em>Con información clara.</em></h1>
+        <p>Guía gratuita sobre mantenimiento, limpieza, remodelación y cuidado del hogar en Colombia. Información práctica, clara y sin costo.</p>
+        <div class="btn-row">
+            <a href="#temas" class="btn-white">Ver las guías <i class="fas fa-arrow-right" style="font-size:0.7rem"></i></a>
+            <a href="#porque-gratis" class="btn-outline">¿Por qué es gratis?</a>
+        </div>
+    </div>
+</header>
+
+<div class="wrap">
+    <div class="disclaimer">
+        <h3>⚠ AVISO IMPORTANTE — SOLO EDUCATIVO</h3>
+        <p>Esta página es <strong>100% educativa e informativa</strong>. No se ofrecen servicios de mantenimiento, limpieza ni remodelación. No se cobra por consultas ni se venden productos. La información es de carácter general y no reemplaza el consejo de profesionales calificados.<br>
+        <span style="font-size:0.75rem;font-weight:600">Responsable: CLAUDIA SUSANA MERCADO TOVAR • C.C. 1.103.858.162</span></p>
+    </div>
+</div>
+
+<section id="temas" class="section">
+    <div class="wrap">
+        <div class="center">
+            <div class="label">GUÍAS PRÁCTICAS</div>
+            <h2 class="title" style="display:inline-block">Información útil para tu hogar</h2>
+            <p class="desc">Orientaciones claras para cuidar mejor tu vivienda en el contexto colombiano.</p>
+        </div>
+        <div class="grid grid-3">
+            <div class="card" onclick="mostrarGuia(0)">
+                <div class="card-icon"><i class="fas fa-tools"></i></div>
+                <h3>Mantenimiento preventivo</h3>
+                <p>Revisiones de techos, tuberías, pintura y sistemas eléctricos adaptadas al clima colombiano.</p>
+            </div>
+            <div class="card" onclick="mostrarGuia(1)">
+                <div class="card-icon"><i class="fas fa-broom"></i></div>
+                <h3>Limpieza y organización</h3>
+                <p>Hábitos para reducir humedad, plagas y polvo en apartamentos y casas en Colombia.</p>
+            </div>
+            <div class="card" onclick="mostrarGuia(2)">
+                <div class="card-icon"><i class="fas fa-paint-roller"></i></div>
+                <h3>Remodelación inteligente</h3>
+                <p>Planificación con presupuesto, permisos en propiedad horizontal y materiales según el clima.</p>
+            </div>
+            <div class="card" onclick="mostrarGuia(3)">
+                <div class="card-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Impuesto predial</h3>
+                <p>Qué es el predial, fechas y descuentos en tu municipio, y cómo evitar intereses de mora.</p>
+            </div>
+            <div class="card" onclick="mostrarGuia(4)">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Cuidado y seguridad</h3>
+                <p>Seguridad, ahorro de servicios públicos, propiedad horizontal y protección del patrimonio.</p>
+            </div>
+            <div class="card" onclick="mostrarGuia(5)">
+                <div class="card-icon"><i class="fas fa-water"></i></div>
+                <h3>Humedades e impermeabilización</h3>
+                <p>Prevención y tratamiento de filtraciones, moho y condensación en viviendas.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="porque-gratis" class="section bg-soft">
+    <div class="wrap">
+        <div class="center">
+            <div class="label" style="background:#fff">TRANSPARENCIA</div>
+            <h2 class="title" style="display:inline-block">¿Por qué es gratis?</h2>
+            <p class="desc">Porque el conocimiento práctico sobre el hogar debe estar al alcance de todos.</p>
+        </div>
+        <div class="grid grid-3" style="max-width:56rem;margin:0 auto">
+            <div class="value">
+                <div class="value-icon"><i class="fas fa-book-open"></i></div>
+                <h3 style="margin:0 0 0.4rem;font-size:1rem">Solo información</h3>
+                <p style="margin:0;font-size:0.85rem;color:#475569">No se venden servicios ni productos. El objetivo es compartir conocimiento útil.</p>
+            </div>
+            <div class="value">
+                <div class="value-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3 style="margin:0 0 0.4rem;font-size:1rem">Sin fines de lucro</h3>
+                <p style="margin:0;font-size:0.85rem;color:#475569">No hay cobros, no hay afiliados y no se genera ingreso comercial.</p>
+            </div>
+            <div class="value">
+                <div class="value-icon"><i class="fas fa-home"></i></div>
+                <h3 style="margin:0 0 0.4rem;font-size:1rem">Pensado para Colombia</h3>
+                <p style="margin:0;font-size:0.85rem;color:#475569">Clima, predial, propiedad horizontal y servicios públicos del país.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="sobre-el-proyecto" class="section">
+    <div class="wrap">
+        <div class="about-grid">
+            <div>
+                <div class="label">SOBRE ESTE SITIO</div>
+                <h2 class="title">Un espacio educativo</h2>
+                <p style="color:#475569;margin:0 0 0.9rem">Tu Home es un proyecto informativo creado y administrado por <strong>CLAUDIA SUSANA MERCADO TOVAR</strong> (C.C. 1.103.858.162) para compartir conocimiento práctico sobre el cuidado del hogar en Colombia.</p>
+                <p style="color:#475569;margin:0 0 0.9rem">Publicamos orientaciones claras sobre mantenimiento preventivo, limpieza, remodelación, impuesto predial y seguridad doméstica. Todo es de acceso libre, sin registros ni pagos.</p>
+                <p style="color:#64748b;font-size:0.85rem;margin:0">La información es de carácter general y educativo. No sustituye el consejo de técnicos, abogados ni entidades oficiales.</p>
+            </div>
+            <div class="check-box">
+                <div class="check-item">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div style="font-weight:600;font-size:0.875rem;color:#0f172a">Contenido 100% gratuito</div>
+                        <div style="font-size:0.8rem;color:#475569">Sin registros ni pagos</div>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div style="font-weight:600;font-size:0.875rem;color:#0f172a">Sin publicidad ni afiliados</div>
+                        <div style="font-size:0.8rem;color:#475569">No se promueven productos comerciales</div>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon"><i class="fas fa-check"></i></div>
+                    <div>
+                        <div style="font-weight:600;font-size:0.875rem;color:#0f172a">Enfoque educativo</div>
+                        <div style="font-size:0.8rem;color:#475569">Solo información orientativa y general</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="section" style="background:#fff;border-top:1px solid #f1f5f9">
+    <div class="wrap">
+        <div style="max-width:28rem">
+            <div class="label">CONTACTO</div>
+            <h2 class="title">¿Tienes alguna pregunta?</h2>
+            <p style="color:#475569;margin:0 0 1.75rem">Puedes escribir si tienes dudas sobre el contenido educativo. Las consultas se responden de forma gratuita.</p>
+            <div class="contact-row">
+                <div class="contact-icon"><i class="fas fa-user"></i></div>
+                <div>
+                    <div style="font-size:0.7rem;color:#94a3b8">Responsable</div>
+                    <div style="font-weight:600;color:#0f172a">CLAUDIA SUSANA MERCADO TOVAR</div>
+                    <div style="font-size:0.75rem;color:#64748b">C.C. 1.103.858.162</div>
+                </div>
+            </div>
+            <div class="contact-row">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <div style="font-size:0.7rem;color:#94a3b8">Correo electrónico</div>
+                    <a href="mailto:pamelamorris852@gmail.com" style="font-weight:500">pamelamorris852@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="color:#fff;margin-bottom:0.65rem">
+                    <div class="logo-icon"><i class="fas fa-home" style="font-size:0.85rem"></i></div>
+                    Tu<span>Home</span>
+                </div>
+                <p style="margin:0;max-width:15rem">Proyecto educativo sobre el cuidado del hogar en Colombia.<br>100% gratuito • Sin fines de lucro.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:2.5rem">
+                <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:0.45rem;font-size:0.7rem;letter-spacing:0.05em">ENLACES</div>
+                    <div style="display:flex;flex-direction:column;gap:0.3rem">
+                        <a href="#temas">Guías</a>
+                        <a href="#porque-gratis">Por qué es gratis</a>
+                        <a href="#contacto">Contacto</a>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:0.45rem;font-size:0.7rem;letter-spacing:0.05em">LEGAL</div>
+                    <div style="display:flex;flex-direction:column;gap:0.3rem">
+                        <a href="#" onclick="mostrarLegal('politicas');return false;">Políticas de Privacidad</a>
+                        <a href="#" onclick="mostrarLegal('terminos');return false;">Términos y Condiciones</a>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#fff;margin-bottom:0.45rem;font-size:0.7rem;letter-spacing:0.05em">CONTACTO</div>
+                    <div style="color:#fff;font-size:0.85rem;margin-bottom:0.2rem">CLAUDIA SUSANA MERCADO TOVAR</div>
+                    <a href="mailto:pamelamorris852@gmail.com">pamelamorris852@gmail.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 CLAUDIA SUSANA MERCADO TOVAR — Tu Home • Proyecto educativo sin fines de lucro.</div>
+            <div style="color:var(--accent)">100% educativo • Sin remuneración</div>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL DE TEMAS -->
+<div id="topic-modal" class="modal-bg" onclick="if(event.target===this)ocultarGuia()">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div style="display:flex;gap:0.7rem;align-items:flex-start">
+                <div id="m-icon" class="card-icon" style="margin:0;width:40px;height:40px;font-size:1rem"></div>
+                <div>
+                    <h3 id="m-title" style="margin:0;font-size:1.05rem;font-weight:700"></h3>
+                    <p id="m-sub" style="margin:0.15rem 0 0;font-size:0.75rem;color:#94a3b8"></p>
+                </div>
+            </div>
+            <button type="button" class="modal-x" onclick="ocultarGuia()">×</button>
+        </div>
+        <div id="m-body" class="modal-body"></div>
+        <div class="modal-foot">
+            <button type="button" class="btn-modal" onclick="ocultarGuia()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL POLÍTICAS -->
+<div id="politicas-modal" class="modal-bg" onclick="if(event.target===this)ocultarLegal('politicas')">
+    <div class="modal-box" style="max-width:32rem">
+        <div class="modal-head">
+            <h3 style="margin:0;font-size:1.05rem;font-weight:700">Políticas de Privacidad</h3>
+            <button type="button" class="modal-x" onclick="ocultarLegal('politicas')">×</button>
+        </div>
+        <div class="modal-body">
+            <p>Tu Home es un proyecto educativo administrado por CLAUDIA SUSANA MERCADO TOVAR (C.C. 1.103.858.162). Solo se recolectan datos cuando alguien escribe voluntariamente al correo de contacto.</p>
+            <p>La información se usa exclusivamente para responder consultas educativas. No se realizan perfiles ni se envían comunicaciones comerciales.</p>
+            <p>De acuerdo con la <strong>Ley 1581 de 2012</strong>, puedes solicitar la actualización o eliminación de tus datos escribiendo al correo de contacto.</p>
+            <p style="font-size:0.75rem;border-top:1px solid var(--border);padding-top:0.7rem;margin-top:1rem">Última actualización: agosto de 2026.</p>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn-modal" onclick="ocultarLegal('politicas')">Entendido</button></div>
+    </div>
+</div>
+
+<!-- MODAL TÉRMINOS -->
+<div id="terminos-modal" class="modal-bg" onclick="if(event.target===this)ocultarLegal('terminos')">
+    <div class="modal-box" style="max-width:32rem">
+        <div class="modal-head">
+            <h3 style="margin:0;font-size:1.05rem;font-weight:700">Términos y Condiciones</h3>
+            <button type="button" class="modal-x" onclick="ocultarLegal('terminos')">×</button>
+        </div>
+        <div class="modal-body">
+            <p>Tu Home es un sitio web educativo e informativo administrado por CLAUDIA SUSANA MERCADO TOVAR (C.C. 1.103.858.162). <strong>No tiene fines de lucro ni recibe remuneración.</strong></p>
+            <p>Todo el contenido tiene fines educativos y de orientación general. No constituye asesoría profesional ni sustituye el consejo de técnicos, abogados u otras autoridades.</p>
+            <p>El uso de la información publicada es bajo la responsabilidad del usuario. Se recomienda verificar siempre con fuentes oficiales y profesionales calificados.</p>
+            <p style="font-size:0.75rem;border-top:1px solid var(--border);padding-top:0.7rem;margin-top:1rem">Al navegar por esta página aceptas estos términos. Última actualización: agosto de 2026.</p>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn-modal" onclick="ocultarLegal('terminos')">Aceptar y cerrar</button></div>
+    </div>
+</div>
+
+<script>
+const datosGuias = [
+    {
+        title: "Mantenimiento preventivo del hogar",
+        icon: '<i class="fas fa-tools"></i>',
+        subtitle: "Revisiones que evitan gastos mayores en Colombia",
+        intro: "En el clima de Colombia —húmedo en la costa y en muchas zonas andinas, seco en otras— el desgaste de una vivienda puede acelerarse si no se hace mantenimiento básico. El mantenimiento preventivo no requiere ser técnico: se trata de revisar a tiempo lo que, si se deja pasar, termina en filtraciones, cortocircuitos o reparaciones costosas.",
+        tips: [
+            "Techos y canaletas: al menos dos veces al año (antes de temporada de lluvias y después) revise goteras, tejas sueltas, canaletas tapadas y bajantes. En ciudades como Bogotá, Medellín o Cali, las lluvias intensas saturan desagües mal mantenidos y provocan humedad en muros y cielorrasos.",
+            "Tuberías y fugas: revise bajo lavaplatos, detrás del sanitarios y en el área de la lavadora. Una fuga pequeña eleva la factura de acueducto y daña pisos y muros. Cierre la llave de paso si detecta humedad constante y llame a un plomero certificado.",
+            "Sistema eléctrico: no sobrecargue multicontactos. Si hay olores a quemado, chispas o breakers que saltan con frecuencia, desconecte y solicite revisión a un electricista. En Colombia, manipulaciones sin norma RETIE pueden ser peligrosas y afectar seguros del inmueble.",
+            "Pintura y humedad: la pintura no es solo estética. En zonas húmedas, el deterioro de la pintura exterior permite que entre agua a la estructura. Repinte o selle fisuras antes de que se agranden. Interiores: ventile baños y cocinas para reducir moho.",
+            "Extractores y ventilación: limpie extractores de cocina y baño cada pocos meses. La grasa acumulada es riesgo de incendio y la humedad sin salida favorece hongos, muy frecuentes en apartamentos colombianos con poca ventilación cruzada.",
+            "Puertas y ventanas: revise empaques, rieles y cerraduras. Un buen sellado reduce filtraciones de lluvia y mejora el aislamiento térmico, lo que también ayuda a bajar el consumo de ventiladores o aire acondicionado."
+        ]
+    },
+    {
+        title: "Limpieza y organización del hogar",
+        icon: '<i class="fas fa-broom"></i>',
+        subtitle: "Rutinas realistas para el clima y el ritmo de vida en Colombia",
+        intro: "Una casa limpia y ordenada se conserva mejor y reduce plagas, humedad y estrés. No se trata de limpiezas extremas diarias, sino de hábitos cortos y constantes adaptados a polvo, humedad y el uso intensivo de espacios en hogares colombianos.",
+        tips: [
+            "Rutina diaria de 15–20 minutos: hacer camas, recoger superficies de cocina y mesa, barrer o pasar trapero en zonas de alto tráfico, y ventilar al menos 10 minutos en la mañana. En climas húmedos, ventilar reduce condensación y olores.",
+            "Cocina: limpie grasa de estufa y extractor con frecuencia. Use bicarbonato y vinagre blanco para desinfectar sin químicos agresivos. No deje alimentos destapados: atraen cucarachas y hormigas, comunes en muchas ciudades del país.",
+            "Baños: seque pisos y paredes después de ducharse cuando sea posible. El moho en silicio y esquinas es uno de los problemas más reportados en apartamentos. Un poco de vinagre diluido ayuda a controlarlo; si hay infiltración estructural, consulte a un profesional.",
+            "Polvo y ácaros: aspire colchones y sofás periódicamente. En Bogotá y zonas frías, los ácaros afectan alergias. Lave sábanas con agua caliente cuando el tejido lo permita y evite acumular ropa húmeda en armarios.",
+            "Organización: destine un lugar fijo a documentos del hogar (recibos de servicios, predial, contratos de arriendo, actas de administración). Tenerlos ordenados evita multas por pagos tardíos y facilita trámites con la administración o el banco.",
+            "Plagas preventivas: no deje residuos de comida, selle grietas y mantenga el área de basuras limpia. En propiedad horizontal, el descuido de un apartamento puede afectar a todo el piso. Si hay infestación, use control profesional y coordine con la administración."
+        ]
+    },
+    {
+        title: "Remodelación inteligente",
+        icon: '<i class="fas fa-paint-roller"></i>',
+        subtitle: "Planificar antes de invertir en mejoras del inmueble",
+        intro: "Remodelar puede aumentar el confort y el valor de reventa o arriendo, pero en Colombia muchos proyectos se retrasan o se encarecen por falta de permisos, presupuestos irreales o mano de obra sin referencias. Una remodelación inteligente empieza en el papel, no en el martillo.",
+        tips: [
+            "Defina objetivo y presupuesto: ¿mejorar cocina, baño, impermeabilización o distribución? Incluya un margen del 15–20% para imprevistos. Pida al menos tres cotizaciones por escrito y compare materiales, plazos y qué incluye (desechos, transporte, acabados).",
+            "Permisos y propiedad horizontal: en apartamentos, muchas obras requieren autorización de la administración o del consejo. Obras que afecten estructura, fachada o redes comunes suelen necesitar licencia o concepto técnico. Consulte el reglamento de propiedad horizontal antes de iniciar.",
+            "Materiales según clima: en costa y zonas muy húmedas priorice impermeabilización, pintura antifungicida y materiales resistentes a la salinidad. En altiplano, piense en aislamiento térmico y sellado de ventanas. Elija productos con ficha técnica clara.",
+            "Mano de obra: pida referencias, visite trabajos anteriores y acuerde por escrito alcance, fechas y forma de pago (evite pagar el 100% por adelantado). Verifique que quienes intervienen instalaciones eléctricas o de gas cumplan normas de seguridad.",
+            "Priorice lo estructural y lo que evita daños: impermeabilizar terraza o techo, corregir filtraciones y modernizar tableros eléctricos suele ser más rentable a largo plazo que solo cambiar acabados decorativos.",
+            "Documente todo: fotos del antes, contratos, facturas y garantías. Si el inmueble está hipotecado o en arriendo, revise qué exige el banco o el contrato de arrendamiento antes de modificar."
+        ]
+    },
+    {
+        title: "Impuesto predial en Colombia",
+        icon: '<i class="fas fa-file-invoice-dollar"></i>',
+        subtitle: "Qué es, por qué importa y cómo evitar recargos",
+        intro: "El impuesto predial unificado es un tributo municipal que pagan los propietarios de bienes inmuebles. Su valor depende del avalúo catastral y de las tarifas que fije cada municipio o distrito. Pagar a tiempo evita intereses de mora y, en muchos casos, permite acceder a descuentos por pronto pago.",
+        tips: [
+            "Consulte el calendario de su municipio: Bogotá, Medellín, Cali, Barranquilla y otros publican cada año fechas de pago y descuentos. El descuento por pronto pago puede ser significativo; dejar pasar la fecha eleva el valor con intereses.",
+            "Revise el avalúo catastral: el predial se calcula sobre el avalúo. Si hubo actualizaciones catastrales (por ejemplo, multipropósito), el valor puede subir. Puede consultar y, si corresponde, solicitar revisión por los canales oficiales de la alcaldía o del catastro.",
+            "Mantenga datos al día: dirección, propietario y cédula catastral correctos evitan cobros erróneos o dificultades para certificados. Guarde siempre el recibo de pago; lo pedirán para ventas, sucesiones o trámites bancarios.",
+            "Predial y propiedad horizontal: el predial es del inmueble privado (apartamento o casa). Las cuotas de administración son aparte y cubren zonas comunes. Confundir ambos genera deudas en la administración o con el municipio.",
+            "Si no puede pagar de contado: muchas alcaldías ofrecen facilidades o acuerdos de pago. Infórmese en la secretaría de hacienda municipal antes de dejar vencer el plazo. La mora genera intereses y puede complicar certificados de paz y salvo.",
+            "Fuentes oficiales: use solo portales de la alcaldía, secretaría de hacienda o entidades catastrales. Evite intermediarios no autorizados que prometan “rebajas” a cambio de datos personales o pagos por fuera de canales oficiales."
+        ]
+    },
+    {
+        title: "Cuidado integral y seguridad del hogar",
+        icon: '<i class="fas fa-shield-alt"></i>',
+        subtitle: "Prevención, eficiencia y protección del patrimonio",
+        intro: "Además del mantenimiento y la limpieza, un hogar seguro y eficiente combina prevención de riesgos, uso racional de servicios públicos y cuidado de zonas propias y comunes. En Colombia, esto impacta el bolsillo y la calidad de vida.",
+        tips: [
+            "Seguridad básica: revise cerraduras, iluminarias exteriores y accesos. En conjuntos, coordine con portería y no facilite el ingreso de desconocidos. No publique en redes que la vivienda está vacía en vacaciones.",
+            "Gas y electricidad: si percibe olor a gas, no encienda interruptores; ventile y llame a la empresa prestadora. No manipule reguladores ni instalaciones de gas sin personal autorizado. En electricidad, use tomas en buen estado y evite alargues permanentes.",
+            "Ahorro de agua y energía: repare fugas, use bombillos LED y desconecte cargadores en desuso. Duchas más cortas y lavadoras con carga completa reducen la factura. En estratos con subsidio, el uso eficiente también ayuda a no superar topes que encarecen el kWh o el m³.",
+            "Zonas comunes y vecinos: en propiedad horizontal, el cuidado de pasillos, parqueaderos y zonas verdes es corresponsabilidad. Respete horarios de ruido y reglamentos; muchos conflictos se evitan con comunicación clara y pago oportuno de administración.",
+            "Seguros: evalúe un seguro de hogar (incendio, terremoto, responsabilidad civil) según el valor de su inmueble y pertenencias. Compare coberturas y exclusiones; no se guíe solo por el precio de la prima.",
+            "Documentación del inmueble: conserve escritura, reglamento de PH, paz y salvos, planos si existen y manuales de equipos (calentador, estufa, aire). Tenerlos facilita ventas, reclamaciones y mantenimientos futuros."
+        ]
+    },
+    {
+        title: "Humedades e impermeabilización",
+        icon: '<i class="fas fa-water"></i>',
+        subtitle: "Prevenir filtraciones y manchas de humedad en Colombia",
+        intro: "Las humedades son una de las principales quejas en viviendas colombianas, especialmente en temporadas de lluvia y en zonas costeras o de alta precipitación. Identificar el origen es clave: no es lo mismo una filtración desde cubierta que condensación por falta de ventilación.",
+        tips: [
+            "Identifique el tipo de humedad: la filtración desde techos o muros suele aparecer como manchas oscuras que avanzan; la condensación se ve como vaho en ventanas y moho en esquinas frías; la humedad por capilaridad sube desde el suelo en muros. Cada una requiere tratamiento distinto.",
+            "Impermeabilice cubiertas y terrazas cada pocos años: en ciudades como Barranquilla, Cartagena o Sincelejo, la salinidad y el sol degradan los impermeabilizantes. Busque productos certificados y aplique en tiempo seco.",
+            "Revise bajantes y desagües: muchas filtraciones en apartamentos vienen de balcones o terrazas con desagües tapados. Mantenga limpios los sumideros y selle juntas de piso en áreas expuestas.",
+            "Ventile baños y zonas de lavado: use extractores o abra ventanas al cocinar y ducharse. Si persiste condensación, considere rejillas de ventilación o deshumidificadores, especialmente en sótanos y primeros pisos.",
+            "Antes de pintar sobre humedad, solucione el origen: pintar encima de una mancha activa solo la oculta temporalmente. Trate el foco (filtración, gotera o condensación) y espere a que seque antes de aplicar sellador o pintura antihongos.",
+            "En arriendo o propiedad horizontal: si la humedad proviene de zonas comunes o del apartamento vecino, notifique a la administración por escrito. En arriendo, informe al arrendador; no asuma reparaciones sin autorización.",
+            "Cuide la salud: el moho puede agravar alergias y problemas respiratorios. Use protección al limpiar y ventile bien. En casos severos, consulte a un especialista en manejo de humedad."
+        ]
+    }
+];
+
+function alternarMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+function mostrarGuia(i) {
+    var guia = datosGuias[i];
+    document.getElementById('m-icon').innerHTML = guia.icon;
+    document.getElementById('m-title').textContent = guia.title;
+    document.getElementById('m-sub').textContent = guia.subtitle;
+    var html = '<p style="margin:0 0 1rem;color:#334155">' + guia.intro + '</p>';
+    html += '<p style="font-size:0.7rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:0.05em;margin:0 0 0.65rem">Puntos clave</p>';
+    guia.tips.forEach(function(tip, n) {
+        html += '<div class="tip"><div class="tip-n">' + (n+1) + '</div><div>' + tip + '</div></div>';
+    });
+    html += '<p style="margin:1rem 0 0;font-size:0.75rem;color:#94a3b8;border-top:1px solid var(--border);padding-top:0.7rem">Información de carácter educativo y general. No sustituye asesoría profesional ni normas municipales vigentes.</p>';
+    document.getElementById('m-body').innerHTML = html;
+    document.getElementById('topic-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function ocultarGuia() {
+    document.getElementById('topic-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function mostrarLegal(tipo) {
+    document.getElementById(tipo + '-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function ocultarLegal(tipo) {
+    document.getElementById(tipo + '-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        ocultarGuia();
+        ocultarLegal('politicas');
+        ocultarLegal('terminos');
+    }
+});
+</script>
+
+</body>
+</html>
